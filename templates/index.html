@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Uzum Market</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f5f7; }
+        .navbar { background-color: #fff; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; color: #7000ff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 25px; height: 25px; background-color: #7000ff; border-radius: 6px; }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: #333; font-weight: bold; }
+        .nav-links a:hover { color: #7000ff; }
+        .container { padding: 20px 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .card { background: #fff; padding: 15px; border-radius: 12px; text-align: left; }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; background: #eee; }
+        .title { font-size: 14px; margin: 10px 0; color: #333; height: 35px; overflow: hidden; }
+        .price { color: #333; font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+        .stock { font-size: 12px; color: #888; margin-bottom: 15px; }
+        .btn { background-color: #7000ff; color: #fff; padding: 10px; border: none; border-radius: 8px; width: 100%; cursor: pointer; font-weight: bold; }
+        .btn:hover { background-color: #5a00cc; }
+    </style>
+</head>
+<body>
+{% if user.is_authenticated %}
+    <a href="{% url 'profile' %}" style="text-decoration: none; color: #7000ff; font-weight: bold;">
+        👤 Profilim ({{ user.username }})
+    </a>
+{% else %}
+    <a href="/accounts/login/">Kirish</a>
+{% endif %}
+<div class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon"></span> Uzum Market
+    </a>
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+        
+            <a href="{% url 'logout' %}">Chiqish</a>
+        {% else %}
+            <a href="{% url 'login' %}">Kirish</a>
+            <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+        {% endif %}
+    </div>
+</div>
+<div style="background: white; padding: 20px 50px;">
+    <form method="get" style="display: flex; gap: 10px;">
+        <input type="text" name="q" placeholder="Qidirish..." value="{{ request.GET.q }}">
+        <input type="number" name="min_price" placeholder="Narx dan">
+        <input type="number" name="max_price" placeholder="Narx gacha">
+        <button type="submit" style="background:#7000ff; color:white; border:none; padding:10px 20px; border-radius:8px;">Saralash</button>
+    </form>
+</div>
+  
+
+</div>
+<div class="container">
+    {% for product in products %}
+    <div class="card">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        
+        <div class="title">{{ product.name }}</div>
+        
+        <div class="price">{{ product.price }} so'm</div>
+        
+        <div class="stock">Sotuvda: {{ product.stock }} ta qoldi</div>
+        
+        <a href="{% url 'cart_add' product.id %}" class="btn" style="text-align:center; text-decoration:none; display:block;">
+            Savatga qo'shish
+        </a>
+    </div>
+    {% empty %}
+        <p>Hozircha mahsulotlar yo'q. Admin panel orqali mahsulot qo'shing.</p>
+    {% endfor %}
+</div>
+
+   
+
+</div>
+
+</body>
+</html>

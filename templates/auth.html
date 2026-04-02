@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f5f7; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-box { background: #fff; padding: 30px; border-radius: 12px; width: 300px; text-align: center; }
+        .auth-box h2 { color: #7000ff; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; }
+        .btn { background-color: #7000ff; color: #fff; padding: 10px; border: none; border-radius: 8px; width: 100%; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="auth-box">
+        <h2>{{ title }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Tasdiqlash</button>
+        </form>
+        <br>
+        <a href="/" style="color: #7000ff; text-decoration: none;">Bosh sahifaga qaytish</a>
+    </div>
+</body>
+</html>

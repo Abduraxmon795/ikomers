@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savat - Uzum Market</title>
+    <style>
+        body { font-family: 'Inter', Arial, sans-serif; background-color: #f4f5f7; margin: 0; color: #1f2937; }
+        .header { background: #fff; padding: 15px 50px; font-size: 24px; color: #7000ff; font-weight: bold; border-bottom: 1px solid #e5e7eb; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; display: flex; gap: 25px; align-items: flex-start; }
+        
+        /* Savatdagi mahsulotlar qismi */
+        .cart-main { flex: 3; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .cart-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
+        
+        .item { display: flex; align-items: center; padding: 20px 0; border-bottom: 1px solid #f3f4f6; gap: 20px; }
+        .item:last-child { border-bottom: none; }
+        .item img { width: 120px; height: 120px; object-fit: contain; border-radius: 12px; background: #f9fafb; }
+        
+        .item-info { flex: 2; }
+        .item-name { font-size: 18px; font-weight: 600; margin: 0 0 8px 0; color: #111827; }
+        .item-stock { font-size: 14px; color: #6b7280; margin-bottom: 12px; }
+        .item-price { font-size: 20px; font-weight: 700; color: #111827; }
+
+        /* Miqdor boshqaruvi */
+        .quantity-control { display: flex; align-items: center; gap: 15px; background: #f3f4f6; padding: 6px 12px; border-radius: 10px; }
+        .qty-btn { text-decoration: none; font-size: 20px; font-weight: bold; color: #111827; width: 30px; text-align: center; transition: 0.2s; }
+        .qty-btn:hover { color: #7000ff; }
+        .qty-num { font-size: 16px; font-weight: 600; min-width: 20px; text-align: center; }
+        
+        .remove-link { color: #ef4444; text-decoration: none; font-size: 14px; font-weight: 500; margin-left: 15px; }
+        .remove-link:hover { text-decoration: underline; }
+
+        /* O'ng tomon: Summary */
+        .cart-sidebar { flex: 1; background: #fff; border-radius: 16px; padding: 24px; position: sticky; top: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .summary-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 16px; }
+        .total-price { font-size: 24px; font-weight: 800; color: #7000ff; margin: 15px 0; }
+        
+        .checkout-btn { display: block; background: #7000ff; color: white; text-align: center; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.3s; }
+        .checkout-btn:hover { background: #5a00cc; transform: translateY(-2px); }
+        
+        .empty-cart { text-align: center; padding: 50px; background: white; border-radius: 16px; }
+      
+    </style>
+</head>
+<body>
+<div class="shop"><a href="{% url 'home' %}" class="btn">Xaridni davom ettirish</a></div>
+    <div class="header">Uzum Market</div>
+
+    <div class="container">
+        {% if cart %}
+            <div class="cart-main">
+                <div class="cart-title">Savatchangizda {{ cart|length }} ta mahsulot bor</div>
+                
+                {% for item in cart %}
+                <div class="item">
+                    <img src="{% if item.product.image_url %}{{ item.product.image_url }}{% else %}https://via.placeholder.com/120{% endif %}" alt="{{ item.product.name }}">
+                    
+                    <div class="item-info">
+                        <h3 class="item-name">{{ item.product.name }}</h3>
+                        <p class="item-stock">Sotuvda: {{ item.product.stock }} dona</p>
+                        <div class="item-price">{{ item.price }} so'm</div>
+                    </div>
+
+                    <div class="quantity-control">
+                        <a href="{% url 'cart_update' item.product.id 'remove' %}" class="qty-btn">-</a>
+                        <span class="qty-num">{{ item.quantity }}</span>
+                        <a href="{% url 'cart_update' item.product.id 'add' %}" class="qty-btn">+</a>
+                    </div>
+
+                    <a href="{% url 'cart_remove' item.product.id %}" class="remove-link">O'chirish</a>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-sidebar">
+                <div class="summary-title">Buyurtmangiz</div>
+                <div class="summary-row">
+                    <span>Mahsulotlar soni:</span>
+                    <span>{{ cart|length }} ta</span>
+                </div>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                <div class="summary-title" style="margin-bottom: 5px;">Jami:</div>
+                <div class="total-price">{{ cart.get_total_price }} so'm</div>
+                
+                <a href="{% url 'checkout' %}" class="checkout-btn">Rasmiylashtirishga o'tish</a>
+                
+                <p style="font-size: 12px; color: #9ca3af; margin-top: 15px; text-align: center;">
+                    Yetkazib berish va to'lov shartlari bilan tanishib chiqing.
+                </p>
+            </div>
+        {% else %}
+            <div class="empty-cart" style="width: 100%;">
+                <h2 style="margin-bottom: 10px;">Savatchangiz hozircha bo'sh</h2>
+                <p style="color: #6b7280; margin-bottom: 20px;">Xaridni davom ettirish uchun asosiy sahifaga qayting.</p>
+                <a href="{% url 'home' %}" class="checkout-btn" style="display: inline-block; width: auto; padding: 12px 30px;">Asosiy sahifa</a>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

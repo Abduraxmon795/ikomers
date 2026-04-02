@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mening profilim</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f5f7; padding: 20px; }
+        .profile-container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 12px; }
+        .order-card { border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+        .status-success { color: green; font-weight: bold; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #7000ff; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="header">
+            <h2>Mening buyurtmalarim</h2>
+            <p>Foydalanuvchi: <strong>{{ request.user.username }}</strong></p>
+        </div>
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-card">
+                    <p><strong>Buyurtma ID:</strong> #{{ order.id }}</p>
+                    <p><strong>Sana:</strong> {{ order.created_at|date:"d-m-Y H:i" }}</p>
+                    <p><strong>Jami summa:</strong> {{ order.total_price }} so'm</p>
+                    <p><strong>Manzil:</strong> {{ order.address }}</p>
+                    <p class="status-success">Holati: Qabul qilindi</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Sizda hali buyurtmalar yo'q. <a href="{% url 'home' %}">Xarid qilishni boshlang!</a></p>
+        {% endif %}
+        
+        <br>
+        <a href="{% url 'home' %}" style="color: #7000ff;"><- Asosiy sahifaga qaytish</a>
+    </div>
+</body>
+</html>
